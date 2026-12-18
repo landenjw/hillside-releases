@@ -1,10 +1,10 @@
 {
   "name": "hillside",
   "productName": "Hillside",
-  "version": "1.0.0",
-  "description": "Hillside \u2014 UARK grades, assignments, degree progress and classmates.",
+  "version": "1.0.1",
+  "description": "Hillside — UARK grades, assignments, degree progress and classmates.",
   "author": "Landen Wilson",
-  "copyright": "\u00a9 2026 Landen Wilson",
+  "copyright": "© 2026 Landen Wilson",
   "license": "UNLICENSED",
   "private": true,
   "main": "app/main.js",
@@ -14,7 +14,7 @@
   "build": {
     "appId": "com.landenwilson.hillside",
     "productName": "Hillside",
-    "copyright": "\u00a9 2026 Landen Wilson",
+    "copyright": "© 2026 Landen Wilson",
     "directories": {
       "output": "dist"
     },
@@ -28,7 +28,7 @@
         "nsis"
       ],
       "icon": "build/icon.ico",
-      "legalTrademarks": "\u00a9 2026 Landen Wilson"
+      "legalTrademarks": "© 2026 Landen Wilson"
     },
     "nsis": {
       "oneClick": true,
