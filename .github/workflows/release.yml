@@ -1,8 +1,10 @@
-# On a version tag, build the Windows installer from the obfuscated app/ and publish it here
-# as a GitHub Release. Uses the built-in GITHUB_TOKEN — no personal token required.
-# Release:  git tag v1.0.0 && git push origin v1.0.0
+# Builds the Windows installer from the obfuscated app/ and publishes it as a GitHub
+# Release in this repo. Uses the built-in GITHUB_TOKEN — no personal token required.
+# Start a release either by running this workflow manually (Actions tab -> Release -> Run
+# workflow) or by pushing a version tag:  git tag v1.0.0 && git push origin v1.0.0
 name: Release
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
 permissions:
