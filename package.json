@@ -2,9 +2,9 @@
   "name": "hillside",
   "productName": "Hillside",
   "version": "1.0.0",
-  "description": "Hillside — UARK grades, assignments, degree progress and classmates.",
+  "description": "Hillside \u2014 UARK grades, assignments, degree progress and classmates.",
   "author": "Landen Wilson",
-  "copyright": "© 2026 Landen Wilson",
+  "copyright": "\u00a9 2026 Landen Wilson",
   "license": "UNLICENSED",
   "private": true,
   "main": "app/main.js",
@@ -14,14 +14,42 @@
   "build": {
     "appId": "com.landenwilson.hillside",
     "productName": "Hillside",
-    "copyright": "© 2026 Landen Wilson",
-    "directories": { "output": "dist" },
-    "files": ["app/**/*", "package.json"],
+    "copyright": "\u00a9 2026 Landen Wilson",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
     "asar": true,
-    "win": { "target": ["nsis"], "icon": "build/icon.ico", "legalTrademarks": "© 2026 Landen Wilson" },
-    "nsis": { "oneClick": true, "perMachine": false, "runAfterFinish": true, "shortcutName": "Hillside" },
-    "publish": [{ "provider": "github", "owner": "landenjw", "repo": "hillside-releases" }]
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "legalTrademarks": "\u00a9 2026 Landen Wilson"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "shortcutName": "Hillside"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "landenjw",
+        "repo": "hillside-releases",
+        "releaseType": "release"
+      }
+    ]
   },
-  "devDependencies": { "electron": "45.8.1", "electron-builder": "^26.18.0" },
-  "dependencies": { "electron-updater": "^6.8.11" }
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
 }
