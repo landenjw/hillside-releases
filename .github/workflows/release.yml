@@ -1,0 +1,21 @@
+# On a version tag, build the Windows installer from the obfuscated app/ and publish it here
+# as a GitHub Release. Uses the built-in GITHUB_TOKEN — no personal token required.
+# Release:  git tag v1.0.0 && git push origin v1.0.0
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

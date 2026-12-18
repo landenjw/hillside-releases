@@ -1,0 +1,1 @@
+var{contextBridge:a,ipcRenderer:n}=require("electron");a.exposeInMainWorld("app",{state:()=>n.invoke("state"),pictures:()=>n.invoke("pictures"),onPictures:e=>n.on("pictures",(o,t)=>e(t)),act:(e,o)=>n.invoke("act",e,o),onState:e=>n.on("state",(o,t)=>e(t)),onNav:e=>n.on("nav",(o,t)=>e(t)),onTab:e=>n.on("tab",(o,t)=>e(t))});
