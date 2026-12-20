@@ -31,7 +31,7 @@ main{flex:1;min-height:0;overflow-y:auto;padding:2px 32px 32px;container-type:in
 .bar{display:flex;align-items:center;gap:12px;margin:10px 12px 0;padding:8px 8px 8px 14px;background:var(--solid);border:1px solid var(--stroke);border-radius:5px}.bar span{flex:1}
 /* controls */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 12px;border-radius:4px;background:var(--ctl);border:1px solid var(--ctl-stroke);border-bottom-color:var(--ctl-edge);white-space:nowrap}
-.btn:hover{background:var(--ctl-hover)}.btn:active{color:var(--text2);border-bottom-color:var(--ctl-stroke)}.btn:disabled{color:var(--text3);border-bottom-color:var(--ctl-stroke)}
+.btn:hover{background:var(--ctl-hover)}.btn:active{color:var(--text2);border-bottom-color:var(--ctl-stroke)}.btn:disabled{color:var(--text3);border-bottom-color:var(--ctl-stroke)}.ctl-group{display:flex;gap:8px}
 .btn.accent{background:var(--accent);color:var(--on-accent);border-color:transparent}.btn.accent:hover{opacity:.9}
 .icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:4px;color:var(--text2);flex:none}.icon:hover{background:var(--subtle);color:var(--text)}.icon:active{background:var(--subtle2)}.icon:disabled{opacity:.4}
 select,input[type=number],input[type=search]{height:32px;padding:0 10px;border-radius:4px;background:var(--ctl);border:1px solid var(--ctl-stroke);border-bottom-color:var(--ctl-edge);max-width:100%}
