@@ -1,7 +1,8 @@
-# Builds the Windows installer from the obfuscated app/ and publishes it as a GitHub
-# Release in this repo. Uses the built-in GITHUB_TOKEN — no personal token required.
-# Start a release by running this workflow manually (Actions -> Release -> Run workflow).
-# The version comes from package.json; bump it before each release.
+# Builds the Windows installer from the obfuscated app/ and publishes it as ONE GitHub
+# Release, using the built-in GITHUB_TOKEN (no personal token). Safe to re-run for the same
+# version: it clears any existing release(s) for that version first, so you never get the
+# duplicate/split-asset releases that break the in-app updater.
+# Start a release: Actions -> Release -> Run workflow. Version comes from package.json.
 name: Release
 on:
   workflow_dispatch:
@@ -17,18 +18,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # Create the version tag first so GitHub will accept a published release on it.
-      # Pushes made with GITHUB_TOKEN do not trigger another workflow run, so this won't loop.
-      - name: Tag this version
+      # One clean release per version: remove any prior release(s) for this tag, ensure the tag
+      # exists (electron-builder needs it to publish a non-draft release).
+      - name: Prepare a clean release for this version
         shell: bash
         run: |
           v="v$(node -p "require('./package.json').version")"
-          if git ls-remote --exit-code --tags origin "$v"; then
-            echo "Tag $v already exists — leaving it."
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name==\"$v\") | .id"); do
+            echo "Removing existing release $id for $v"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || true
+          done
+          if git ls-remote --exit-code --tags origin "$v" >/dev/null 2>&1; then
+            echo "Tag $v already exists."
           else
-            git tag "$v"
-            git push origin "$v"
+            git tag "$v" && git push origin "$v"
           fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm install --no-audit --no-fund
       - run: npx electron-builder --win --publish always
         env:
