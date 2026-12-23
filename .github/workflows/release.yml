@@ -1,8 +1,8 @@
-# Builds the Windows installer from the obfuscated app/ and publishes it as ONE GitHub
-# Release, using the built-in GITHUB_TOKEN (no personal token). Safe to re-run for the same
-# version: it clears any existing release(s) for that version first, so you never get the
-# duplicate/split-asset releases that break the in-app updater.
-# Start a release: Actions -> Release -> Run workflow. Version comes from package.json.
+# Builds the Windows installer from the obfuscated app/ and publishes ONE valid GitHub Release
+# per version, using the built-in GITHUB_TOKEN (no personal token). electron-builder can race and
+# create a second, asset-split release for a tag; the final step removes any release that has no
+# latest.yml, so the update feed always resolves to a complete release. Safe to re-run a version.
+# Start a release: Actions -> Release -> Run workflow.
 name: Release
 on:
   workflow_dispatch:
@@ -18,24 +18,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # One clean release per version: remove any prior release(s) for this tag, ensure the tag
-      # exists (electron-builder needs it to publish a non-draft release).
       - name: Prepare a clean release for this version
         shell: bash
         run: |
           v="v$(node -p "require('./package.json').version")"
           for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name==\"$v\") | .id"); do
-            echo "Removing existing release $id for $v"
-            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || true
+            echo "Removing existing release $id for $v"; gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || true
           done
-          if git ls-remote --exit-code --tags origin "$v" >/dev/null 2>&1; then
-            echo "Tag $v already exists."
-          else
-            git tag "$v" && git push origin "$v"
-          fi
+          if git ls-remote --exit-code --tags origin "$v" >/dev/null 2>&1; then echo "Tag $v exists."; else git tag "$v" && git push origin "$v"; fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm install --no-audit --no-fund
       - run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Remove malformed releases (no latest.yml)
+        shell: bash
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.draft==false) | select([.assets[].name] | index("latest.yml") | not) | .id'); do
+            echo "Removing malformed release $id (no latest.yml)"; gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || true
+          done
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
