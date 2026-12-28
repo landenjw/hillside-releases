@@ -115,6 +115,7 @@ details{margin-top:10px}summary{color:var(--accent);width:max-content;border-rad
 @media(max-width:860px){.navsearch kbd{display:none}}
 /* confetti */
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+.streakv{display:inline-flex;align-items:center;gap:6px}.streakv svg{width:24px;height:24px;color:#ff7a1a}
 /* wrapped entry card on home */
 .wrapcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card));transition:background .12s}
 .wrapcard:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 26%,var(--card)),var(--card))}
